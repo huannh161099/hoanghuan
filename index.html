@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trái Tim Anh Thuộc Về Em</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Playfair+Display:wght@500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Playfair Display', serif;
+            background: linear-gradient(-45deg, #ff9cd3, #ffd0e9, #b2e2f5, #8ad2f3);
+            background-size: 400% 400%;
+            animation: gradient 15s ease infinite;
+            min-height: 100vh;
+            color: #6a0dad;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+        }
+
+        @keyframes gradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .container {
+            max-width: 800px;
+            width: 100%;
+            padding: 30px;
+            background-color: rgba(255, 255, 255, 0.9);
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .heart-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            opacity: 0.1;
+        }
+
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.8rem;
+            margin-bottom: 20px;
+            color: #ff4d8d;
+        }
+
+        p {
+            font-size: 1.2rem;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .love-letter {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 1.5s ease;
+            text-align: left;
+            padding: 0 20px;
+            background: rgba(255, 255, 255, 0.7);
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+
+        .love-letter.open {
+            max-height: 500px;
+            padding: 20px;
+        }
+
+        .btn {
+            background: linear-gradient(45deg, #ff4d8d, #ff96c5);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            font-size: 1.1rem;
+            border-radius: 50px;
+            cursor: pointer;
+            margin: 10px;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(255, 77, 141, 0.4);
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(255, 77, 141, 0.6);
+        }
+
+        .btn:active {
+            transform: translateY(1px);
+        }
+
+        .hearts-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 100;
+        }
+
+        .heart {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: #ff4d8d;
+            transform: rotate(45deg);
+            opacity: 0.7;
+        }
+
+        .heart:before, .heart:after {
+            content: '';
+            width: 20px;
+            height: 20px;
+            background: #ff4d8d;
+            border-radius: 50%;
+            position: absolute;
+        }
+
+        .heart:before {
+            top: -10px;
+            left: 0;
+        }
+
+        .heart:after {
+            top: 0;
+            left: -10px;
+        }
+
+        .response-buttons {
+            display: none;
+            margin-top: 20px;
+        }
+
+        .hidden-message {
+            display: none;
+            margin-top: 30px;
+            font-size: 1.8rem;
+            color: #ff4d8d;
+            font-weight: bold;
+        }
+
+        .countdown {
+            margin: 30px 0;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.7);
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .countdown-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2rem;
+            color: #ff4d8d;
+            margin-bottom: 15px;
+        }
+
+        .countdown-numbers {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .countdown-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .countdown-value {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #ff4d8d;
+            background: white;
+            width: 60px;
+            height: 60px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 50%;
+            box-shadow: 0 5px 15px rgba(255, 77, 141, 0.3);
+        }
+
+        .countdown-label {
+            font-size: 0.9rem;
+            margin-top: 5px;
+            color: #6a0dad;
+        }
+
+        .memory-date {
+            margin-top: 20px;
+            font-style: italic;
+            color: #9c27b0;
+        }
+
+        @media (max-width: 768px) {
+            h1 { font-size: 2.2rem; }
+            p { font-size: 1rem; }
+            .container { padding: 20px; }
+            .btn { padding: 10px 25px; font-size: 1rem; }
+            .countdown-value { font-size: 1.5rem; width: 50px; height: 50px; }
+            .countdown-title { font-size: 1.7rem; }
+        }
+
+        @media (max-width: 480px) {
+            h1 { font-size: 1.8rem; }
+            p { font-size: 0.9rem; }
+            .countdown-numbers { gap: 10px; }
+            .countdown-value { font-size: 1.2rem; width: 40px; height: 40px; }
+            .countdown-title { font-size: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="hearts-container" id="hearts-container"></div>
+    
+    <div class="container">
+        <div class="heart-bg" id="heart-bg"></div>
+        
+        <h1>Gửi Em, Người Anh Yêu!</h1>
+        
+        <p>Từ giây phút đầu tiên nhắn tin với em, trái tim anh đã thuộc về em...</p>
+        
+        <div class="countdown">
+            <div class="countdown-title">Chúng ta sẽ kỷ niệm 1 tháng yêu nhau vào</div>
+            <div class="countdown-date">09/09/2025</div>
+            <div class="countdown-numbers">
+                <div class="countdown-item">
+                    <div class="countdown-value" id="days">0</div>
+                    <div class="countdown-label">Ngày</div>
+                </div>
+                <div class="countdown-item">
+                    <div class="countdown-value" id="hours">0</div>
+                    <div class="countdown-label">Giờ</div>
+                </div>
+                <div class="countdown-item">
+                    <div class="countdown-value" id="minutes">0</div>
+                    <div class="countdown-label">Phút</div>
+                </div>
+                <div class="countdown-item">
+                    <div class="countdown-value" id="seconds">0</div>
+                    <div class="countdown-label">Giây</div>
+                </div>
+            </div>
+            <div class="memory-date">Ngày chúng ta nhắn tin đầu tiên: 23/01/2025</div>
+        </div>
+        
+        <button class="btn" id="read-letter">
+            <i class="fas fa-envelope-open-text"></i> Mở Thư Tình
+        </button>
+        
+        <div class="love-letter" id="love-letter">
+            <p>Em yêu,</p>
+            <p>Kể từ ngày đầu tiên nhắn tin với em (23/01/2025), anh biết rằng em là người đặc biệt mà anh luôn tìm kiếm. Mỗi cuộc trò chuyện của chúng ta đều khiến anh hạnh phúc và mong chờ từng giây phút được nói chuyện cùng em.</p>
+            <p>Anh muốn cùng em viết nên những câu chuyện đẹp, cùng nhau đi qua mọi nẻo đường của cuộc sống. Dù có khó khăn thử thách, anh luôn mong được ở bên em, cùng em vượt qua tất cả.</p>
+            <p>Và vào ngày 09/09/2025, chúng ta sẽ kỷ niệm 1 tháng yêu nhau - đó sẽ là một cột mốc quan trọng với anh.</p>
+            <p>Em có thể cho anh cơ hội được yêu thương, chăm sóc và bảo vệ em đến suốt cuộc đời này không?</p>
+            <p>Yêu em nhiều...</p>
+        </div>
+        
+        <button class="btn" id="ask-button">
+            <i class="fas fa-heart"></i> Em Có Yêu Anh Không?
+        </button>
+        
+        <div class="response-buttons" id="response-buttons">
+            <button class="btn" id="yes-button">
+                <i class="fas fa-heart"></i> Có, em yêu anh!
+            </button>
+            <button class="btn" id="no-button">
+                <i class="fas fa-times"></i> Không, em chỉ xem anh là bạn
+            </button>
+        </div>
+        
+        <div class="hidden-message" id="hidden-message">
+            Anh biết mà! Anh yêu em nhiều lắm! ❤️
+        </div>
+    </div>
+
+    <script>
+        $(document).ready(function() {
+            // Tạo trái tim nền
+            createBackgroundHearts();
+            
+            // Cập nhật bộ đếm ngày
+            function updateCountdown() {
+                const targetDate = new Date('2025-09-09T00:00:00');
+                const now = new Date();
+                const difference = targetDate - now;
+                
+                if (difference > 0) {
+                    const days = Math.floor(difference / (1000 * 60 * 60 * 24));
+                    const hours = Math.floor((difference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                    const minutes = Math.floor((difference % (1000 * 60 * 60)) / (1000 * 60));
+                    const seconds = Math.floor((difference % (1000 * 60)) / 1000);
+                    
+                    $('#days').text(days);
+                    $('#hours').text(hours);
+                    $('#minutes').text(minutes);
+                    $('#seconds').text(seconds);
+                } else {
+                    $('.countdown-title').text('Chúng ta đã kỷ niệm 1 tháng yêu nhau!');
+                    $('.countdown-numbers').hide();
+                }
+            }
+            
+            // Cập nhật mỗi giây
+            setInterval(updateCountdown, 1000);
+            updateCountdown(); // Gọi lần đầu
+            
+            // Hiệu ứng cho nút mở thư
+            $("#read-letter").click(function() {
+                $(".love-letter").toggleClass("open");
+                createHearts(10);
+                if ($(".love-letter").hasClass("open")) {
+                    $(this).html('<i class="fas fa-envelope"></i> Đóng Thư Tình');
+                } else {
+                    $(this).html('<i class="fas fa-envelope-open-text"></i> Mở Thư Tình');
+                }
+            });
+            
+            // Hiệu ứng cho nút tỏ tình
+            $("#ask-button").click(function() {
+                $(this).fadeOut(300, function() {
+                    $("#response-buttons").fadeIn(500);
+                    createHearts(20);
+                });
+            });
+            
+            // Khi chọn Có
+            $("#yes-button").click(function() {
+                createHearts(50);
+                $("#response-buttons").fadeOut(300, function() {
+                    $("#hidden-message").fadeIn(1000);
+                    
+                    // Hiệu ứng pháo hoa trái tim
+                    for (let i = 0; i < 100; i++) {
+                        setTimeout(() => {
+                            createHearts(3);
+                        }, i * 100);
+                    }
+                });
+            });
+            
+            // Khi chọn Không
+            $("#no-button").hover(function() {
+                // Hiệu ứng chạy trốn khi hover
+                $(this).css({
+                    position: 'relative',
+                    left: Math.random() * 200 - 100 + 'px',
+                    top: Math.random() * 200 - 100 + 'px'
+                });
+            });
+            
+            // Tạo trái tim nền
+            function createBackgroundHearts() {
+                const container = $("#heart-bg");
+                for (let i = 0; i < 20; i++) {
+                    const heart = $("<div>").addClass("heart");
+                    heart.css({
+                        left: Math.random() * 100 + '%',
+                        top: Math.random() * 100 + '%',
+                        opacity: Math.random() * 0.3 + 0.1,
+                        transform: `rotate(45deg) scale(${Math.random() * 0.5 + 0.5})`
+                    });
+                    container.append(heart);
+                }
+            }
+            
+            // Tạo trái tim bay
+            function createHearts(count) {
+                const container = $("#hearts-container");
+                for (let i = 0; i < count; i++) {
+                    const heart = $("<div>").addClass("heart");
+                    heart.css({
+                        left: Math.random() * 100 + '%',
+                        top: '100%',
+                        opacity: Math.random() * 0.5 + 0.3,
+                        transform: `rotate(45deg) scale(${Math.random() * 0.8 + 0.2})`
+                    });
+                    container.append(heart);
+                    
+                    // Hiệu ứng bay lên
+                    const animationDuration = Math.random() * 3 + 2;
+                    heart.animate({
+                        top: '-100px',
+                        left: '+=' + (Math.random() * 200 - 100) + 'px',
+                        opacity: 0
+                    }, animationDuration * 1000, function() {
+                        $(this).remove();
+                    });
+                }
+            }
+        });
+    </script>
+</body>
+</html>
